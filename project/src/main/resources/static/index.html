@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InstaBuy Basic UI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f7f9fc;
+            color: #333;
+        }
+        header {
+            background: #3a76ab;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        main {
+            max-width: 960px;
+            margin: 24px auto;
+            padding: 0 16px 32px;
+        }
+        section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            margin-top: 0;
+        }
+        label {
+            display: block;
+            margin: 10px 0 4px;
+            font-weight: 600;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: #3a76ab;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #315d88;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .output {
+            margin-top: 16px;
+        }
+        pre {
+            background: #eef2f7;
+            padding: 12px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>InstaBuy</h1>
+    <p>Simple starter UI for Order and Inventory management</p>
+</header>
+<main>
+    <section>
+        <h2>Order Service</h2>
+        <div class="grid">
+            <div>
+                <label for="customerId">Customer ID</label>
+                <input id="customerId" type="text" placeholder="customer-123" />
+                <label for="orderProductId">Product ID</label>
+                <input id="orderProductId" type="text" placeholder="product-abc" />
+                <label for="quantity">Quantity</label>
+                <input id="quantity" type="number" value="1" min="1" />
+                <label for="totalPrice">Total Price</label>
+                <input id="totalPrice" type="number" value="0" min="0" step="0.01" />
+                <button id="createOrderBtn">Create Order</button>
+            </div>
+            <div>
+                <button id="refreshOrdersBtn">Refresh Orders</button>
+                <div class="output">
+                    <pre id="ordersOutput">No orders loaded yet.</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section>
+        <h2>Inventory Service</h2>
+        <div class="grid">
+            <div>
+                <label for="inventoryProductId">Product ID</label>
+                <input id="inventoryProductId" type="text" placeholder="product-abc" />
+                <label for="inventoryProductName">Product Name</label>
+                <input id="inventoryProductName" type="text" placeholder="Sample Product" />
+                <label for="inventoryQuantity">Quantity Available</label>
+                <input id="inventoryQuantity" type="number" value="10" min="0" />
+                <label for="inventoryUnitPrice">Unit Price</label>
+                <input id="inventoryUnitPrice" type="number" value="0" min="0" step="0.01" />
+                <button id="createInventoryBtn">Create Inventory Item</button>
+            </div>
+            <div>
+                <button id="refreshInventoryBtn">Refresh Inventory</button>
+                <div class="output">
+                    <pre id="inventoryOutput">No inventory loaded yet.</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
